@@ -12,4 +12,21 @@ void console_cfg(void);
 // the com port.
 void console_action(void);
 
+// This function displays the command line prompt.
+void display_prompt(void);
+
+// This function displays a message indicating that the command wasn't found.
+void display_command_not_found(void);
+
+// This function displays a message indicating that there is a problem with the
+// command syntax.
+void display_syntax_error(void);
+
+// Display some text followed by a new line.
+void display_text_nl(const char * const text);
+
+// Display some text without a new line.
+void display_text(const char * const text);
+
+
 #endif /* CONSOLE_H */

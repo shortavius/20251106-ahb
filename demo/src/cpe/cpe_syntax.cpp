@@ -1,0 +1,31 @@
+#include "cpe.h"
+#include "../console/console.h"
+#include "../cmd_help/cmd_help.h"
+
+
+void cpe_checking_syntax(void)
+{
+    struct cpe_info * info = cpe_get_info();
+    uint8_t valid_syntax = 0x0;
+
+    // The first item should be the main command
+    if ((cpe_token_keyword_t)CPE_KEYWORD_UNDEFINED == info->token[0].kyw)
+    {
+        display_command_not_found();
+        display_prompt();
+        info->state = (cpe_state_t)CPE_STATE_WAITING_FOR_DATA;
+
+        return;
+    }
+
+    valid_syntax = cmd_help_syntax();
+
+    // Check various syntax
+    if ((uint8_t)0x0 == valid_syntax)
+    {
+        display_syntax_error();
+    }
+
+    display_prompt();
+    info->state = (cpe_state_t)CPE_STATE_WAITING_FOR_DATA;
+}
