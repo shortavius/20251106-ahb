@@ -184,6 +184,16 @@ void cpe_display_token(const struct cpe_token tkn)
     display_text_nl("");
 }
 
+uint8_t cpe_cmp_syntax_tkns(struct cpe_syntax_tkn a,
+                            struct cpe_syntax_tkn b)
+{
+    uint8_t rv = 0;
+
+    if ((a.cat == b.cat) && (a.kyw == b.kyw))
+        rv = 1;
+
+    return rv;
+}
 
 static void cpe_clr_buffer(void)
 {

@@ -28,5 +28,8 @@ void display_text_nl(const char * const text);
 // Display some text without a new line.
 void display_text(const char * const text);
 
+// Get access to a single line buffer.
+char * console_get_line_buff(void);
+
 
 #endif /* CONSOLE_H */

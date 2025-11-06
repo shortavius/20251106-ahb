@@ -14,7 +14,7 @@
 // line.
 #define CPE_MAX_TOKENS_PER_LINE         10
 
-#define CPE_NUM_KEYWORDS                2
+#define CPE_NUM_KEYWORDS                6
 
 #define CPE_FLAG_DISPLAYED_STATE        0x00000001
 
@@ -45,6 +45,10 @@ typedef enum
 {
     CPE_KEYWORD_UNDEFINED,
     CPE_KEYWORD_HELP,
+    CPE_KEYWORD_HRTBT,
+    CPE_KEYWORD_GET,
+    CPE_KEYWORD_SET,
+    CPE_KEYWORD_DELAY,
     CPE_KEYWORD_MAX
 } cpe_token_keyword_t;
 
@@ -74,6 +78,17 @@ struct cpe_info {
     uint32_t flags;
 };
 
+struct cpe_syntax_tkn {
+    cpe_token_cat_t cat;
+    cpe_token_keyword_t kyw;
+};
+
+struct cpe_cmd_syntax {
+    uint8_t count;
+    struct cpe_syntax_tkn * syntax_tkns;
+    void (*action)(void * x);
+};
+
 
 void cpe_cfg(void);
 void cpe_action(void);
@@ -94,5 +109,8 @@ void cpe_token_categorizer(void);
 void cpe_checking_syntax(void);
 
 void cpe_display_token(const struct cpe_token tkn);
+
+uint8_t cpe_cmp_syntax_tkns(struct cpe_syntax_tkn a,
+                            struct cpe_syntax_tkn b);
 
 #endif /* COMMAND_PROCESSING_ENGINE_H */

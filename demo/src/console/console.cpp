@@ -26,7 +26,9 @@ static char * cmd_byte_pos = NULL;
 
 // This is the command string that we are building up. Need one extra character
 // to ensure a null terminated string.
-static char cmd_str[CONSOLE_MAX_LINE_SZ + 1] = { 0u };
+static char cmd_str[CONSOLE_MAX_LINE_SZ + 1] = { 0 };
+
+static char line_buff[CONSOLE_MAX_LINE_SZ + 1] = { 0 };
 
 
 // This function performs the deletion of a single character.
@@ -116,6 +118,11 @@ void display_text_nl(const char * const text)
 void display_text(const char * const text)
 {
     CONSOLE_PORT.print(text);
+}
+
+char * console_get_line_buff(void)
+{
+    return &line_buff[0];
 }
 
 static void display_delete_character(void)
